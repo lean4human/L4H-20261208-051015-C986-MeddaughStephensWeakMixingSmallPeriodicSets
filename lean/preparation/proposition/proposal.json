@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a nonempty compact metric space $(X,d)$, a continuous map $f:X\\to X$, and an integer $N>1$",
+      "id": "system",
+      "lean_fragment": "∃ (X : Type) (metric : MetricSpace X),\n    letI : MetricSpace X := metric\n    Nonempty X ∧ CompactSpace X ∧\n      ∃ (f : X → X) (N : ℕ), Continuous f ∧ 1 < N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any nonempty open $U,V\\subseteq X\\times X$, there is an $n\\ge 0$ with $(f\\times f)^n(U)\\cap V\\ne\\varnothing$.",
+      "id": "weak-mixing",
+      "lean_fragment": "∀ U V : Set (X × X), IsOpen U → IsOpen V → U.Nonempty → V.Nonempty →\n    ∃ n : ℕ, ∃ z ∈ U, (f^[n] z.1, f^[n] z.2) ∈ V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admits a single nonempty finite set $A\\subseteq X$ with $|A|\\le N$ and $\\operatorname{diam}(A)<\\varepsilon$",
+      "id": "neighborhood-shadowing",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧\n    ∀ x : ℕ → X, (∀ i : ℕ, dist (f (x i)) (x (i + 1)) < δ) →\n      ∃ A : Finset X, A.Nonempty ∧ A.card ≤ N ∧\n        Metric.diam (A : Set X) < ε ∧\n        ∀ i : ℕ, Metric.infDist (x i) (f^[i] '' (A : Set X)) < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Dense small periodic sets means that every nonempty open $U\\subseteq X$ contains a nonempty compact set $B$ with $f^p(B)=B$ for some integer $p\\ge 1$.",
+      "id": "small-periodic-sets",
+      "lean_fragment": "∀ U : Set X, IsOpen U → U.Nonempty →\n    ∃ B : Set X, B.Nonempty ∧ IsCompact B ∧ B ⊆ U ∧\n      ∃ p : ℕ, 0 < p ∧ f^[p] '' B = B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is weakly mixing, has neighborhood $N$-shadowing, and lacks dense small periodic sets?",
+      "id": "existence-direction",
+      "lean_fragment": "IsWeaklyMixing f ∧ HasNeighborhoodShadowing N f ∧\n        ¬ HasDenseSmallPeriodicSets f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97998cde2e54716056dcc2cb5ff3a448604654a7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether one weakly mixing compact metric system has neighborhood N-shadowing for some N>1 and fails to have dense small periodic sets.",
+      "credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.6 in arXiv:2509.04312v1. TrureTuring subsequently formalized an affirmative example and credits the Pro proposal for the progression construction, constants, and rotation masks.",
+      "motivation": "For ordinary shadowing, the paper cites weak mixing as sufficient to obtain dense small periodic sets. Question 5.6 asks whether the implication survives the weaker neighborhood condition.",
+      "statement": "Does there exist a nonempty compact metric space $(X,d)$, a continuous map $f:X\\to X$, and an integer $N>1$ such that $(X,f)$ is weakly mixing, has neighborhood $N$-shadowing, and lacks dense small periodic sets?\n\nWeak mixing means that $f\\times f$ is topologically transitive. For any nonempty open $U,V\\subseteq X\\times X$, there is an $n\\ge 0$ with $(f\\times f)^n(U)\\cap V\\ne\\varnothing$.\n\nNeighborhood $N$-shadowing means that for every $\\varepsilon>0$ there is a $\\delta>0$ such that every sequence $(x_i)_{i\\ge 0}$ in $X$ with $d(f(x_i),x_{i+1})<\\delta$ for all $i\\ge 0$ admits a single nonempty finite set $A\\subseteq X$ with $|A|\\le N$ and $\\operatorname{diam}(A)<\\varepsilon$ for which\n$$\n\\inf_{a\\in A} d\\bigl(x_i,f^i(a)\\bigr)<\\varepsilon\n\\qquad\\text{for every } i\\ge 0.\n$$\n\nDense small periodic sets means that every nonempty open $U\\subseteq X$ contains a nonempty compact set $B$ with $f^p(B)=B$ for some integer $p\\ge 1$.\n",
+      "title": "Meddaugh–Stephens Question 5.6 on Weak Mixing and Neighborhood Shadowing Without Dense Small Periodic Sets"
+    },
+    "zh": {
+      "contribution": "冻结命题询问是否存在一个弱混合紧度量系统，对某个固定的 N>1 有邻域 N-跟踪，同时缺少稠密小周期集。",
+      "credit": "Jonathan Meddaugh 与 Elyssa Stephens 在 arXiv:2509.04312v1 提出问题 5.6。TrureTuring 后来形式化了肯定例，其档案将等差进程构造、常数和旋转掩码归于 Pro 提案。",
+      "motivation": "论文引用了普通跟踪与弱混合推出小周期集稠密的结论。问题 5.6 询问把普通跟踪放宽为邻域跟踪后，该蕴含是否仍然成立。",
+      "statement": "是否存在非空紧度量空间 $(X,d)$、连续映射 $f:X\\to X$ 和整数 $N>1$，使得 $(X,f)$ 弱混合，具有邻域 $N$-跟踪性质，却没有稠密小周期集？\n\n弱混合指 $f\\times f$ 拓扑传递，即对任意非空开集 $U,V\\subseteq X\\times X$，存在 $n\\ge 0$ 使得 $(f\\times f)^n(U)\\cap V\\ne\\varnothing$。\n\n邻域 $N$-跟踪是指，对每个 $\\varepsilon>0$，存在 $\\delta>0$，使得对 $X$ 中任意序列 $(x_i)_{i\\ge 0}$，只要对所有 $i\\ge 0$ 都有 $d(f(x_i),x_{i+1})<\\delta$，就存在一个固定的非空有限集 $A\\subseteq X$，满足 $|A|\\le N$、$\\operatorname{diam}(A)<\\varepsilon$，且\n$$\n\\inf_{a\\in A} d\\bigl(x_i,f^i(a)\\bigr)<\\varepsilon\n\\qquad\\text{对所有 } i\\ge 0.\n$$\n\n具有稠密小周期集是指，每个非空开集 $U\\subseteq X$ 都包含一个非空紧集 $B$，使得对某个正整数 $p$ 有 $f^p(B)=B$。",
+      "title": "Meddaugh–Stephens 问题 5.6：具有邻域跟踪而无稠密小周期集的弱混合系统"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-051015-C986-MeddaughStephensWeakMixingSmallPeriodicSets",
+  "review_scope": {
+    "boundary_cases": "Exclude zero δ and zero period, empty tracing sets, and empty opens or periodic sets in the density definition. The singleton system has dense small periodic sets.",
+    "correspondence": {
+      "conclusion": "An example with failure of dense small periodic sets exists exactly when wishpool_target_prop holds.",
+      "correspondence": "Each top-level conjunct and definition appears in the frozen manuscript and Target.lean. The periodicity nonemptiness convention follows the proof of Proposition 4.3.",
+      "definitions": "Rectangular simultaneous hitting is square-map transitivity. Finite-set distance is the point-to-image infimum. Compact periodic sets have a positive iterate carrying the entire set onto itself.",
+      "hypotheses": "A nonempty compact metric space and continuous self-map, weak mixing, and neighborhood N-shadowing for a fixed natural N>1.",
+      "reviewer": "site-review-MfofvQw3ICda45W01Xj-cGSziL48oLwYlBzzx65P_lg",
+      "scope": "All compact metric dynamical systems of Section 2, including one-sided shifts. Questions 5.1–5.5 concern distinct assertions.",
+      "source_statement": "arXiv:2509.04312v1, Section 5, Question 5.6, p. 12. Sections 2 and 4 supply the definitions."
+    },
+    "dependencies": "Target imports Mathlib topology, Finset cardinality and function iteration. The later proof is independently checked against the frozen target at the cited upstream revision.",
+    "domains": "Natural-time self-maps on compact metric spaces. The weak mixing test ranges over product opens and density over opens of the original space.",
+    "nonvacuity": "A nonempty open set witnessing failure of the density property is part of the cited solution. Exact set-image equality supplies periodicity.",
+    "preparer": "site-publication-97998cde2e54716056dcc2cb5ff3a448604654a7",
+    "reviewer": "site-review-MfofvQw3ICda45W01Xj-cGSziL48oLwYlBzzx65P_lg",
+    "source_sha256": "7164692af841819e0f884a6e1b21feaca28f038bed46a0c089401bba59bf85dd",
+    "target_digest": "3a955bb8b85223be9943044b140204a381c19c9aa44d8226078c77c9056ad5bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan Meddaugh",
+      "Elyssa Stephens"
+    ],
+    "locator": "Section 5, Question 5.6. Definition 2.1 and the definition preceding Proposition 4.3.",
+    "path": "README.md",
+    "prior_credit": "Jonathan Meddaugh and Elyssa Stephens posed Question 5.6 in arXiv:2509.04312v1. Their Proposition 4.3 obtains mixing under the additional hypothesis of dense small periodic sets. TrureTuring gives an affirmative example with N=2 in D5.S1.Dynamics.Shadowing.quadratic_progression_example at revision 3ce4a1dcbf904044db85d3f5f13d9a0ae92f5871. The TrureTuring dossier credits the Pro proposal for the progression construction, rotation masks and constants.",
+    "revision": "97998cde2e54716056dcc2cb5ff3a448604654a7",
+    "sha256": "7164692af841819e0f884a6e1b21feaca28f038bed46a0c089401bba59bf85dd"
+  },
+  "source_digest": "7164692af841819e0f884a6e1b21feaca28f038bed46a0c089401bba59bf85dd",
+  "sources": {
+    "README.md": {
+      "sha256": "7164692af841819e0f884a6e1b21feaca28f038bed46a0c089401bba59bf85dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Topology.MetricSpace.HausdorffDistance\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Logic.Function.Iterate\n\nopen Function\n\n/-- Weak mixing is transitivity of the square map in the product topology. -/\ndef IsWeaklyMixing {X : Type} [TopologicalSpace X] (f : X → X) : Prop :=\n  ∀ U V : Set (X × X), IsOpen U → IsOpen V → U.Nonempty → V.Nonempty →\n    ∃ n : ℕ, ∃ z ∈ U, (f^[n] z.1, f^[n] z.2) ∈ V\n\n/-- The diameter bound concerns the one finite set of initial points. -/\ndef HasNeighborhoodShadowing {X : Type} [MetricSpace X]\n    (N : ℕ) (f : X → X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧\n    ∀ x : ℕ → X, (∀ i : ℕ, dist (f (x i)) (x (i + 1)) < δ) →\n      ∃ A : Finset X, A.Nonempty ∧ A.card ≤ N ∧\n        Metric.diam (A : Set X) < ε ∧\n        ∀ i : ℕ, Metric.infDist (x i) (f^[i] '' (A : Set X)) < ε\n\n/-- Every nonempty open set contains a nonempty compact periodic set. -/\ndef HasDenseSmallPeriodicSets {X : Type} [TopologicalSpace X] (f : X → X) : Prop :=\n  ∀ U : Set X, IsOpen U → U.Nonempty →\n    ∃ B : Set X, B.Nonempty ∧ IsCompact B ∧ B ⊆ U ∧\n      ∃ p : ℕ, 0 < p ∧ f^[p] '' B = B\n\n/-- The existence proposition in Meddaugh–Stephens Question 5.6. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (X : Type) (metric : MetricSpace X),\n    letI : MetricSpace X := metric\n    Nonempty X ∧ CompactSpace X ∧\n      ∃ (f : X → X) (N : ℕ), Continuous f ∧ 1 < N ∧\n        IsWeaklyMixing f ∧ HasNeighborhoodShadowing N f ∧\n        ¬ HasDenseSmallPeriodicSets f\n",
+    "state": "preparing",
+    "target_digest": "3a955bb8b85223be9943044b140204a381c19c9aa44d8226078c77c9056ad5bc"
+  },
+  "target_id": "proposition"
+}

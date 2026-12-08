@@ -24,6 +24,30 @@
           "value": "此题检验弱混合加上初始直径小的有限集跟踪，能否保证每个非空开集中都有非空紧周期集。"
         }
       },
+      "review": {
+        "boundary_cases": "Exclude zero δ and zero period, empty tracing sets, and empty opens or periodic sets in the density definition. The singleton system has dense small periodic sets.",
+        "correspondence": {
+          "conclusion": "An example with failure of dense small periodic sets exists exactly when wishpool_target_prop holds.",
+          "correspondence": "Each top-level conjunct and definition appears in the frozen manuscript and Target.lean. The periodicity nonemptiness convention follows the proof of Proposition 4.3.",
+          "definitions": "Rectangular simultaneous hitting is square-map transitivity. Finite-set distance is the point-to-image infimum. Compact periodic sets have a positive iterate carrying the entire set onto itself.",
+          "hypotheses": "A nonempty compact metric space and continuous self-map, weak mixing, and neighborhood N-shadowing for a fixed natural N>1.",
+          "reviewer": "site-review-MfofvQw3ICda45W01Xj-cGSziL48oLwYlBzzx65P_lg",
+          "scope": "All compact metric dynamical systems of Section 2, including one-sided shifts. Questions 5.1–5.5 concern distinct assertions.",
+          "source_statement": "arXiv:2509.04312v1, Section 5, Question 5.6, p. 12. Sections 2 and 4 supply the definitions."
+        },
+        "dependencies": "Target imports Mathlib topology, Finset cardinality and function iteration. The later proof is independently checked against the frozen target at the cited upstream revision.",
+        "domains": "Natural-time self-maps on compact metric spaces. The weak mixing test ranges over product opens and density over opens of the original space.",
+        "evidence": {
+          "audit_sha256": "cbaeec16a5f391b0dfc873d8a1d9e391686c3888bba94bb2330581a3bea2b7cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9cd8b9e61789d30757b0f2e0c257dabca9a348703d5a6c0318c813c03a6bb19"
+        },
+        "nonvacuity": "A nonempty open set witnessing failure of the density property is part of the cited solution. Exact set-image equality supplies periodicity.",
+        "preparer": "site-publication-97998cde2e54716056dcc2cb5ff3a448604654a7",
+        "reviewer": "site-review-MfofvQw3ICda45W01Xj-cGSziL48oLwYlBzzx65P_lg",
+        "source_sha256": "7164692af841819e0f884a6e1b21feaca28f038bed46a0c089401bba59bf85dd",
+        "target_digest": "3a955bb8b85223be9943044b140204a381c19c9aa44d8226078c77c9056ad5bc"
+      },
       "source": {
         "authors": [
           "Jonathan Meddaugh",
@@ -35,7 +59,7 @@
         "revision": "97998cde2e54716056dcc2cb5ff3a448604654a7",
         "sha256": "7164692af841819e0f884a6e1b21feaca28f038bed46a0c089401bba59bf85dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a955bb8b85223be9943044b140204a381c19c9aa44d8226078c77c9056ad5bc"
     }
   }

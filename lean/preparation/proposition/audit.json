@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A compact metric space is separable and embeds isometrically via distances to a countable dense set into a small type, using the supremum of coordinate differences.",
+      "clause": "system",
+      "conclusion": "The target asks for one simultaneous witness.",
+      "definitions": "Section 2 starts with a compact metric space and a continuous self-map. Nonempty is explicit in the frozen reading.",
+      "dependencies": "Lean metric, compactness, continuity, and natural numbers suffice.",
+      "hypotheses": "The MetricSpace instance governs the topology used for continuity and compactness.",
+      "nonvacuity": "The empty space has vacuous dense small periodic sets and cannot witness their failure.",
+      "quantifiers": "One metric space, continuous self-map, and fixed natural number greater than one are existentially quantified.",
+      "scope_and_credit": "The system is general. Question 5.6 requires neither a homeomorphism nor a specified alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-time convention gives the same property on the metric product. For intersecting opens use disjoint neighborhoods inside the intersection if it has two points. If the intersection is an isolated singleton, transitivity to and from a disjoint nonempty open gives a positive return. The singleton space has return time one.",
+      "clause": "weak-mixing",
+      "conclusion": "The two coordinates of the initial pair hit their target sets at the same time.",
+      "definitions": "Section 2 gives simultaneous hits for two pairs of nonempty open sets in X. This is product transitivity on a rectangular basis.",
+      "dependencies": "Product topology and function iteration. The upstream construction also realizes every sufficiently large joint time.",
+      "hypotheses": "Both arbitrary product opens are assumed open and nonempty. Each contains a nonempty open rectangle.",
+      "nonvacuity": "The common hitting time is tested on two nonempty opens and agrees with the source convention.",
+      "quantifiers": "For each pair of nonempty open sets in the product, a single time and one initial pair are chosen.",
+      "scope_and_credit": "Weak mixing is the hypothesis used by Meddaugh and Stephens in Question 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i=0 the image is A. Finite nonempty images have a minimum distance, so the infimum formula gives exactly the strict point-to-set distance bound.",
+      "clause": "neighborhood-shadowing",
+      "conclusion": "At every time some element of the same tracing set is ε-close after iteration, with the tracing element allowed to vary.",
+      "definitions": "Definition 2.1 measures distance to the image at time i and places the diameter bound on A.",
+      "dependencies": "Finset.card, Metric.diam, Metric.infDist and natural iterates.",
+      "hypotheses": "All consecutive errors are strictly smaller than δ. The tracing set is nonempty with cardinality at most the predetermined N.",
+      "nonvacuity": "The requirement A.Nonempty excludes the formal empty-set infDist convention and reflects the tracing definition.",
+      "quantifiers": "For each ε>0 choose δ>0, then for each infinite δ-pseudo-orbit choose one finite A. The final quantifier tests every time i.",
+      "scope_and_credit": "Meddaugh and Stephens Definition 2.1 uses a uniform size bound and an initial small diameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed definition omits nonemptiness of U and B. Proposition 4.3 uses a nonempty open ball and then chooses a point from its periodic set. The frozen assumption documents both conventions.",
+      "clause": "small-periodic-sets",
+      "conclusion": "Equality of the full image f^p(B) with B implements setwise periodicity.",
+      "definitions": "Section 4 immediately before Proposition 4.3 gives compact setwise periodicity and the containment condition.",
+      "dependencies": "Uses IsCompact, Set.Nonempty, subset, set image, and Function.iterate.",
+      "hypotheses": "Openness and nonemptiness of U, compactness and nonemptiness of B, and a strictly positive period are explicit.",
+      "nonvacuity": "Permitting empty B gives a periodic set in every U automatically. Quantifying over empty U while demanding nonempty B makes the condition false immediately.",
+      "quantifiers": "Quantify over each nonempty open U. The nonempty compact subset and positive period may depend on U.",
+      "scope_and_credit": "This is the small-periodic-set condition used in the authors’ Proposition 4.3 and Question 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition 4.3 assumes density to conclude mixing. The separate results in Section 3 and Questions 5.1–5.5 concern shadowing hierarchies or subshift characterizations.",
+      "clause": "existence-direction",
+      "conclusion": "Proving the target gives an affirmative answer. A single nonempty open set with no eligible B witnesses the failure of density.",
+      "definitions": "The final conjunct is the negation of the universal condition over nonempty open sets.",
+      "dependencies": "The target imports only Mathlib; the later full solution cites the pinned TrureTuring declaration.",
+      "hypotheses": "Weak mixing and neighborhood N-shadowing are positive requirements.",
+      "nonvacuity": "The cited one-sided progression shift has a nonempty clopen cylinder whose obstruction proves the final conjunct.",
+      "quantifiers": "One system and one N>1 must satisfy all three conjuncts together.",
+      "scope_and_credit": "Original question by Jonathan Meddaugh and Elyssa Stephens, 4 September 2025. The affirmative progression example and Lean verification are later TrureTuring work.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9cd8b9e61789d30757b0f2e0c257dabca9a348703d5a6c0318c813c03a6bb19",
+  "repository": "lean4human/L4H-20261208-051015-C986-MeddaughStephensWeakMixingSmallPeriodicSets",
+  "reviewer_operation": "site-review-MfofvQw3ICda45W01Xj-cGSziL48oLwYlBzzx65P_lg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The PDF p. 12 and HTML Question 5.6 state one existence question with three conjuncts. Pages 2–3 give the system, pseudo-orbit, neighborhood N-shadowing and weak-mixing definitions, and p. 10 gives the small-periodic-set definition and its use in Proposition 4.3. The only interpretative convention in the frozen statement is explicit nonemptiness. The fixed source attributes the question to both authors, and its Closing Remarks supply dated evidence that it was open in that version.",
+  "source_digest": "7164692af841819e0f884a6e1b21feaca28f038bed46a0c089401bba59bf85dd",
+  "target_id": "proposition"
+}
